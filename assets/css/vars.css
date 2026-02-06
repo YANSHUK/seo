@@ -1,0 +1,9 @@
+:root {
+  --color-white: #fff;
+  --color-dark: #111827;
+  --color-blue: #2563eb;
+  --color-cyan: #06b6d4;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-grey: rgba(255, 255, 255, 0.05);
+  --color-sm-text: rgba(255, 255, 255, 0.8);
+}

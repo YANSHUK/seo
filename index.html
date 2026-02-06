@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Analyzer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <link href="assets/css/vars.css" rel="stylesheet">
+  <link href="assets/css/reset.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/media.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-logo">
+          <a href="#" class="header-logo-link">SEO Analyzer</a>
+        </div>
+
+        <div class="header-auth">
+          <button class="btn-login btn-secondary" type="button">Войти</button>
+          <button class="btn-register btn-primary" type="button">Зарегистрироваться</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero-section section">
+      <div class="container">
+        <h1 class="hero-title">SEO анализ сайта</h1>
+        <p class="hero-subtitle">Быстрая проверка основных параметров</p>
+
+        <form class="analyzer-form" id="analyzerForm">
+          <div class="domain-input-group">
+            <input id="site" name="site" type="url" class="domain-input" placeholder="Введите URL сайта" required>
+            <button type="submit" class="analyze-button btn-primary" id="analyzeBtn">Анализ</button>
+          </div>
+
+          <div class="loader" id="loader" hidden>
+            <div class="loader-bar">
+              <div class="loader-fill" id="loaderFill"></div>
+            </div>
+            <div class="loader-text" id="loaderText">Подготовка…</div>
+          </div>
+
+          <div class="form-error" id="formError" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="results-section section" id="resultsSection" hidden>
+      <div class="container">
+        <div class="results-header">
+          <div class="results-title">Результаты</div>
+
+          <div class="results-stats" id="resultsStats">
+            <div class="stat-item">Страницы (2xx): <b id="statPages">—</b></div>
+            <div class="stat-item">Внутренние ссылки: <b id="statLinks">—</b></div>
+            <div class="stat-item">Хост: <b id="statHost">—</b></div>
+          </div>
+        </div>
+
+        <div class="results-filters">
+          <div class="results-actions">
+            <button class="filter-btn" type="button" id="downloadJson">Скачать JSON</button>
+          </div>
+        </div>
+
+
+        <div class="checks-grid" id="checksGrid">
+          <div class="check-card">
+            <div class="check-title">robots.txt</div>
+            <div class="check-value" id="robotsValue">—</div>
+            <div class="check-sub" id="robotsSub">—</div>
+          </div>
+          <div class="check-card">
+            <div class="check-title">sitemap.xml</div>
+            <div class="check-value" id="sitemapValue">—</div>
+            <div class="check-sub" id="sitemapSub">—</div>
+          </div>
+          <div class="check-card">
+            <div class="check-title">ssl</div>
+            <div class="check-value" id="sslValue">—</div>
+            <div class="check-sub" id="sslSub">—</div>
+          </div>
+          <div class="check-card">
+            <div class="check-title">http → https</div>
+            <div class="check-value" id="redirectValue">—</div>
+            <div class="check-sub" id="redirectSub">—</div>
+          </div>
+          <div class="check-card">
+            <div class="check-title">изображения</div>
+            <div class="check-value" id="imagesValue">—</div>
+            <div class="check-sub" id="imagesSub">—</div>
+          </div>
+          <div class="check-card">
+            <div class="check-title">дубли страниц</div>
+            <div class="check-value" id="dupesValue">—</div>
+            <div class="check-sub" id="dupesSub">—</div>
+          </div>
+          <div class="check-card">
+            <div class="check-title">битые ссылки</div>
+            <div class="check-value" id="brokenValue">—</div>
+            <div class="check-sub" id="brokenSub">—</div>
+          </div>
+        </div>
+
+
+        <div class="results-table">
+          <div class="table-header">
+            <div class="table-cell">URL</div>
+            <div class="table-cell">Статус</div>
+            <div class="table-cell">Время</div>
+            <div class="table-cell">Title</div>
+            <div class="table-cell">Description</div>
+            <div class="table-cell">H1</div>
+            <div class="table-cell">Глубина (клики)</div>
+            <div class="table-cell">Глубина URL</div>
+            <div class="table-cell">H1–H6</div>
+          </div>
+
+          <div id="tableBody"></div>
+        </div>
+
+        <div class="results-pagination" id="pagination" hidden>
+          <button class="pagination-btn" id="prevPage" type="button">Назад</button>
+          <div class="pagination-pages" id="pageButtons"></div>
+          <button class="pagination-btn" id="nextPage" type="button">Вперёд</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
+
+
